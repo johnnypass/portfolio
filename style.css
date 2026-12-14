@@ -6,9 +6,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --ink: #14202e;
-  --ink-2: #3b434d;
-  --muted: #5a5f66;
+  --ink: #3d4650;
+  --ink-2: #56606a;
+  --muted: #6b727b;
   --rule: #d8d3c8;
   --paper: #fbfaf6;
   --plate: #ebe7dc;
