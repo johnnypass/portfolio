@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>John Passmore</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,15 +18,15 @@
   </div>
 </nav>
 <header>
-  <h1 class="name">Writ<em>ing</em></h1>
+  <h1 class="name">Writing</h1>
+  <p class="tagline">Musings from the WNYC Archives</p>
 </header>
 <main>
-  <div class="status-bar">MUSINGS FROM THE WNYC ARCHIVES</div>
-  <div class="grid" id="grid"></div>
+  <div class="list" id="grid"></div>
 </main>
 <footer>
   <span>John Passmore</span>
-  <span></span>
+  <span>New York Public Radio</span>
 </footer>
 <script>
 const articles = [
@@ -68,35 +68,36 @@ function toggleAudio(pk, btn) {
   if (activeId && activeId !== pk) {
     document.getElementById('audio-' + activeId).classList.remove('visible');
     const oldBtn = document.querySelector('[data-pk="' + activeId + '"]');
-    if (oldBtn) { oldBtn.classList.remove('active'); oldBtn.textContent = '\u25b6 Listen'; }
+    if (oldBtn) { oldBtn.classList.remove('active'); oldBtn.textContent = 'Listen'; }
     const oldAudio = document.querySelector('#audio-' + activeId + ' audio');
     if (oldAudio) oldAudio.pause();
   }
   if (wrap.classList.contains('visible')) {
-    wrap.classList.remove('visible'); btn.classList.remove('active'); btn.textContent = '\u25b6 Listen';
+    wrap.classList.remove('visible'); btn.classList.remove('active'); btn.textContent = 'Listen';
     wrap.querySelector('audio').pause(); activeId = null;
   } else {
-    wrap.classList.add('visible'); btn.classList.add('active'); btn.textContent = '\u2715 Close'; activeId = pk;
+    wrap.classList.add('visible'); btn.classList.add('active'); btn.textContent = 'Close'; activeId = pk;
   }
 }
 document.getElementById('grid').innerHTML = articles.map((a, i) => `
-  <div class="card" style="animation-delay:${i*0.04}s">
-    <div class="card-img-wrap">
-      <img class="card-img" src="${a.img}" alt="${a.title}" loading="lazy"
-        onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>WNYC</div>'">
-    </div>
-    <div class="card-body">
-      <div class="card-title">${a.title}</div>
-      <div class="card-tease">${a.tease}</div>
-      <div class="card-actions">
-        <button class="btn" data-pk="${a.pk}" onclick="toggleAudio(${a.pk}, this)">&#9654; Listen</button>
-        <a class="btn" href="${a.url}" target="_blank" rel="noopener">&#8599; wnyc.org</a>
+  <article class="entry">
+    <div class="entry-meta"><span>No. ${String(i + 1).padStart(2, '0')}</span><span>Audio recording</span></div>
+    <div class="entry-body">
+      <h2 class="entry-title">${a.title}</h2>
+      <p class="entry-tease">${a.tease}</p>
+      <div class="entry-actions">
+        <button class="text-btn" data-pk="${a.pk}" onclick="toggleAudio(${a.pk}, this)">Listen</button>
+        <a href="${a.url}" target="_blank" rel="noopener">Original at WNYC.org</a>
       </div>
       <div class="audio-wrap" id="audio-${a.pk}">
         <audio controls preload="none"><source src="${a.audio}" type="audio/mpeg"></audio>
       </div>
     </div>
-  </div>`).join('');
+    <a class="plate" href="${a.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img class="plate-img" src="${a.img}" alt="" loading="lazy"
+        onerror="this.parentElement.innerHTML='<span class=\\'plate-ph\\'>WNYC</span>'">
+    </a>
+  </article>`).join('');
 </script>
 </body>
 </html>
