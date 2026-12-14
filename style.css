@@ -68,16 +68,16 @@ nav {
   padding-bottom: 24px;
 }
 .nav-name {
-  font-size: 1.1rem;
+  font-size: 1.35rem;
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
 }
 .nav-links { display: flex; gap: 28px; }
 .nav-links a {
-  font-size: 0.8rem;
+  font-size: 1.05rem;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--muted);
   text-decoration: none;
 }
